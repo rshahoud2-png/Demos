@@ -274,3 +274,29 @@ All interactions are logged to:
 ## License
 
 Demo project for educational purposes.
+
+
+## Lifestyle Entertainment Merch Store Preview
+
+This repo now includes a Shopify-ready merch concept for **Lifestyle Entertainment** with the slogan **"It's a Lifestyle"**.
+
+### Included
+
+- `templates/lifestyle_store_preview.html` — storefront visual concept.
+- `shopify/lifestyle_merch_products.csv` — starter products import file for Shopify.
+- `shopify/setup-guide.md` — launch checklist and theme customization instructions.
+
+### Preview Endpoints
+
+- `GET /store-preview` — renders the merch storefront concept page
+- `GET /shopify/setup-guide` — returns setup instructions
+
+- `GET /api/lifestyle/brand` — JSON brand/theme data for a React frontend
+- `GET /api/lifestyle/products` — JSON merch catalog data for a React frontend
+- `GET /store/status` — deployment status + local URLs
+- `shopify/react-integration.md` — copy/paste React component example
+
+
+## Deployment
+
+See `DEPLOYMENT.md` for where to host this and exact deployment steps (Fly.io, Render, Railway).

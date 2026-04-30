@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lifestyle Entertainment | It's a Lifestyle</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #151515;
+      --text: #f8f8f8;
+      --muted: #b6b6b6;
+      --brand: #ff3d81;
+      --accent: #00d4ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background: linear-gradient(140deg, #050505, #14131a 40%, #111a22 100%);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px; }
+    .pill {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,.25);
+      color: var(--muted);
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.02;
+      margin: 14px 0 12px;
+      max-width: 820px;
+    }
+    .gradient {
+      background: linear-gradient(90deg, var(--brand), #ffa800, var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 760px;
+    }
+    .cta {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--brand), #ff7742);
+      color: white;
+    }
+    .btn-secondary {
+      background: #1f1f1f;
+      color: var(--text);
+      border: 1px solid #303030;
+    }
+    .grid {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: linear-gradient(180deg, #1a1a1a, #111);
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: #4e4e4e; }
+    .img {
+      height: 190px;
+      display: grid;
+      place-items: center;
+      font-size: 54px;
+      background: radial-gradient(circle at top right, rgba(255,61,129,.35), transparent 50%), #141414;
+    }
+    .content { padding: 14px; }
+    .title { margin: 0 0 6px; font-size: 1rem; }
+    .desc { margin: 0; color: var(--muted); font-size: .92rem; min-height: 42px; }
+    .row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price { font-weight: 700; font-size: 1.05rem; }
+    .tag {
+      margin-top: 3rem;
+      background: rgba(0,0,0,.35);
+      border: 1px solid #2a2a2a;
+      border-radius: 14px;
+      padding: 16px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="pill">Lifestyle Entertainment Merch</span>
+    <h1>Wear the movement. <span class="gradient">It's a Lifestyle.</span></h1>
+    <p class="sub">Premium merch storefront concept designed for Shopify. Bold visuals, fast conversion layout, and ready-to-import products for your "It's a Lifestyle" show audience.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#products">Shop Collection</a>
+      <a class="btn btn-secondary" href="/shopify/setup-guide">View Shopify Setup Guide</a>
+    </div>
+
+    <section id="products" class="grid">
+      <article class="card"><div class="img">🧢</div><div class="content"><h3 class="title">Lifestyle Signature Hat</h3><p class="desc">Structured cap with embroidered show slogan.</p><div class="row"><span class="price">$34.00</span><button class="btn btn-secondary">Add</button></div></div></article>
+      <article class="card"><div class="img">👕</div><div class="content"><h3 class="title">"It's a Lifestyle" Tee</h3><p class="desc">Heavyweight cotton streetwear fit with front + back print.</p><div class="row"><span class="price">$42.00</span><button class="btn btn-secondary">Add</button></div></div></article>
+      <article class="card"><div class="img">🧥</div><div class="content"><h3 class="title">Lifestyle Varsity Hoodie</h3><p class="desc">Ultra-soft fleece hoodie with premium sleeve branding.</p><div class="row"><span class="price">$68.00</span><button class="btn btn-secondary">Add</button></div></div></article>
+      <article class="card"><div class="img">☕</div><div class="content"><h3 class="title">Aftershow Coffee Mug</h3><p class="desc">Gloss black mug for your daily motivation ritual.</p><div class="row"><span class="price">$22.00</span><button class="btn btn-secondary">Add</button></div></div></article>
+    </section>
+
+    <section class="tag">
+      <strong>Built for Shopify launch:</strong> this preview pairs with a ready-to-import product CSV and a quick setup guide in this repo so you can go from concept to live store quickly.
+    </section>
+  </main>
+</body>
+</html>

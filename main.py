@@ -5,13 +5,15 @@ Voice + SMS powered by Twilio and OpenAI
 
 import os
 import json
+import csv
 import logging
 from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, Form, Request
-from fastapi.responses import Response
+from fastapi.responses import Response, HTMLResponse, PlainTextResponse
+from fastapi.middleware.cors import CORSMiddleware
 import httpx
 from dotenv import load_dotenv
 from twilio.twiml.voice_response import VoiceResponse, Gather
@@ -39,6 +41,21 @@ app = FastAPI(
     title="Abe's Barbershop AI Receptionist",
     description="Voice + SMS AI receptionist demo using Twilio and OpenAI",
     version="1.0.0"
+)
+
+
+# CORS for local React development
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # ============================================================================
@@ -391,8 +408,97 @@ async def root():
         "endpoints": {
             "voice": "/voice",
             "voice_handler": "/voice/handle",
-            "sms": "/sms"
+            "sms": "/sms",
+            "store_preview": "/store-preview",
+            "shopify_setup_guide": "/shopify/setup-guide",
+            "lifestyle_products_api": "/api/lifestyle/products",
+            "lifestyle_brand_api": "/api/lifestyle/brand",
+            "store_status": "/store/status"
         }
+    }
+
+
+
+
+@app.get("/store-preview", response_class=HTMLResponse)
+async def store_preview():
+    """Lifestyle Entertainment merch store preview page."""
+    preview_file = Path("templates/lifestyle_store_preview.html")
+    if not preview_file.exists():
+        return HTMLResponse("<h1>Store preview not found.</h1>", status_code=404)
+    return HTMLResponse(preview_file.read_text(encoding="utf-8"))
+
+
+@app.get("/shopify/setup-guide", response_class=PlainTextResponse)
+async def shopify_setup_guide():
+    """Return Shopify setup guide text."""
+    guide_file = Path("shopify/setup-guide.md")
+    if not guide_file.exists():
+        return PlainTextResponse("Setup guide not found.", status_code=404)
+    return PlainTextResponse(guide_file.read_text(encoding="utf-8"))
+
+
+
+
+@app.get("/api/lifestyle/products")
+async def lifestyle_products():
+    """React-friendly product data for Lifestyle Entertainment merch."""
+    csv_file = Path("shopify/lifestyle_merch_products.csv")
+    if not csv_file.exists():
+        return {"items": [], "count": 0}
+
+    items = []
+    with open(csv_file, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            items.append({
+                "handle": row.get("Handle", ""),
+                "title": row.get("Title", ""),
+                "description_html": row.get("Body (HTML)", ""),
+                "price": row.get("Variant Price", ""),
+                "compare_at_price": row.get("Variant Compare At Price", ""),
+                "sku": row.get("Variant SKU", ""),
+                "inventory_qty": row.get("Variant Inventory Qty", ""),
+                "tags": row.get("Tags", ""),
+            })
+
+    return {
+        "brand": "Lifestyle Entertainment",
+        "tagline": "It's a Lifestyle",
+        "currency": "USD",
+        "items": items,
+        "count": len(items),
+    }
+
+
+@app.get("/api/lifestyle/brand")
+async def lifestyle_branding():
+    """React-friendly branding data for the merch storefront."""
+    return {
+        "brand": "Lifestyle Entertainment",
+        "tagline": "It's a Lifestyle",
+        "hero_title": "Wear the movement. It's a Lifestyle.",
+        "hero_subtitle": "Premium merch storefront concept designed for Shopify.",
+        "colors": {
+            "primary": "#FF3D81",
+            "accent": "#00D4FF",
+            "background": "#0A0A0A",
+        },
+    }
+
+
+
+
+@app.get("/store/status")
+async def store_status():
+    """Deployment status for the Lifestyle merch storefront."""
+    return {
+        "ready": True,
+        "public_url": None,
+        "hosting": "Not deployed yet",
+        "local_preview_url": f"{PUBLIC_BASE_URL}/store-preview",
+        "local_products_api": f"{PUBLIC_BASE_URL}/api/lifestyle/products",
+        "local_brand_api": f"{PUBLIC_BASE_URL}/api/lifestyle/brand",
     }
 
 
